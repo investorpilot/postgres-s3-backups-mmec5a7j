@@ -13,7 +13,7 @@ s3api() {
 }
 
 bucket_exists() {
-  # head-bucket is the most reliable existence + permission check
+  # Check we can access the bucket (no create)
   s3api head-bucket --bucket "$S3_BUCKET_NAME" 2>/dev/null
 }
 
@@ -48,7 +48,8 @@ ensure_bucket_exists() {
   if bucket_exists; then
     return
   fi
-  create_bucket
+  echo "Bucket $S3_BUCKET_NAME not found or access denied. Check bucket name, region, and IAM permissions."
+  exit 2
 }
 
 pg_dump_database() {
